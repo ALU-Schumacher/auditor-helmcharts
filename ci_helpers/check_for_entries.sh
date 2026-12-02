@@ -18,4 +18,7 @@ for (( i = TRIES; i; i-- )); do
     sleep 2
 done
 
+# Print collector logs if we didn't find a record
+kubectl logs -n auditor --selector=app.kubernetes.io/component=collector-auditor-kubernetes-stack --tail=-1
+
 exit 1
